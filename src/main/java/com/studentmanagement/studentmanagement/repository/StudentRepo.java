@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface StudentRepo extends JpaRepository<Student, Integer> {
@@ -18,4 +19,7 @@ public interface StudentRepo extends JpaRepository<Student, Integer> {
     //search by name
     @Query("SELECT s from Student s where s.name Like %:name%")
     List<Student> searchByName(String name);
+
+    //SPring wil l create the query for us custom query
+    Optional<Student> findByNameAndCourse(String name, String course);
 }
