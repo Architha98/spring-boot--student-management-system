@@ -1,6 +1,7 @@
 package com.studentmanagement.studentmanagement.dto;
 
 
+import com.studentmanagement.studentmanagement.entity.Address;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,5 +15,5 @@ public class StudentDto {
     private String name;
     private String course;
     private Integer age;
-
+    private Address address;
 }
