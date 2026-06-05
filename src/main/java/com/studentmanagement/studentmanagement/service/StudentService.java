@@ -1,6 +1,7 @@
 package com.studentmanagement.studentmanagement.service;
 
 import com.studentmanagement.studentmanagement.dto.StudentDto;
+import com.studentmanagement.studentmanagement.entity.Address;
 import com.studentmanagement.studentmanagement.entity.Student;
 import com.studentmanagement.studentmanagement.exceptions.DuplicateStudentException;
 import com.studentmanagement.studentmanagement.exceptions.StudentNotFoundException;
@@ -41,6 +42,14 @@ public class StudentService {
         student.setName(studentDto.getName());
         student.setCourse(studentDto.getCourse());
         student.setAge(studentDto.getAge());
+
+        Address address = studentDto.getAddress();
+
+        if (address != null) {
+            address.setStudent(student);
+            student.setAddress(address);
+        }
+
      // Save to DB
         Student savedStudent  = studentRepo.save(student);
 
@@ -49,6 +58,7 @@ public class StudentService {
         responseDto.setName(savedStudent.getName());
         responseDto.setCourse(savedStudent.getCourse());
         responseDto.setAge(savedStudent.getAge());
+        responseDto.setAddress(savedStudent.getAddress());
         log.info("Student saved");
         log.info("Student saved successfully with id: {}",
                 savedStudent.getId());

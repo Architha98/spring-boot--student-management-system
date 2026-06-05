@@ -1,9 +1,6 @@
 package com.studentmanagement.studentmanagement.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -24,10 +21,14 @@ public class Student {
     private String name;
 
     private String course;
+
     @Min(18) @NotNull
     private Integer age;
 
     private String internalNotes;
+
+    @OneToOne(mappedBy = "student", cascade = CascadeType.ALL)
+    private Address address;
 
     public Integer getId() {
         return id;
