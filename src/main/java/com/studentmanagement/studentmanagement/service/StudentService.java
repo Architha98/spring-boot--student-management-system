@@ -2,6 +2,7 @@ package com.studentmanagement.studentmanagement.service;
 
 import com.studentmanagement.studentmanagement.dto.StudentDto;
 import com.studentmanagement.studentmanagement.entity.Student;
+import com.studentmanagement.studentmanagement.exceptions.DuplicateStudentException;
 import com.studentmanagement.studentmanagement.exceptions.StudentNotFoundException;
 import com.studentmanagement.studentmanagement.repository.StudentRepo;
 import org.modelmapper.ModelMapper;
@@ -99,13 +100,37 @@ public class StudentService {
     }
 
     //custom query
-    public Student getNameAndCours(String name, String course) {
+//    public Student getNameAndCours(String name, String course) {
+//
+//        return studentRepo.findByNameAndCourse(name, course)
+//                .orElseThrow(() -> {
+//                    log.error("Student not found with name {} and course {}", name, course);
+//                    return new StudentNotFoundException(
+//                            "Student not found for the provided name & course");
+//                });
+//    }
 
-        return studentRepo.findByNameAndCourse(name, course)
-                .orElseThrow(() -> {
-                    log.error("Student not found with name {} and course {}", name, course);
-                    return new StudentNotFoundException(
-                            "Student not found for the provided name & course");
-                });
+
+    public Student getNameAndCourse(String name, String course) {
+
+        List<Student> students =
+                studentRepo.findAllByNameAndCourse(name, course);
+
+        if (students.isEmpty()) {
+            throw new StudentNotFoundException("Student not found");
+        }
+
+        if (students.size() > 1) {
+            throw new DuplicateStudentException(
+                    "Multiple students found with same name and course");
+        }
+
+        return students.get(0);
+    }
+    public Student validatesDuplicates(Student student) {
+        if(studentRepo.existsByNameAndCourse(student.getName(), student.getCourse())){
+            throw new DuplicateStudentException("Student with name exists");
+        }
+        return studentRepo.save(student);
     }
 }

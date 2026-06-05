@@ -27,4 +27,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> nameIsRequired(IllegalArgumentException ex){
         return new ResponseEntity<>(ex.getMessage(),HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(DuplicateStudentException.class)
+    public ResponseEntity<String> duplicateRecords(DuplicateStudentException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.CONFLICT);
+    }
 }
