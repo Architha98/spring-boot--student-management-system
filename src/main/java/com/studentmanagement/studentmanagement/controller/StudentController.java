@@ -77,6 +77,12 @@ public class StudentController {
     //get name and course
     @GetMapping("/{name}/{course}")
     public ResponseEntity<Student> getNameAndCourse(@PathVariable String name, @PathVariable String course){
-      return new ResponseEntity<>(studentService.getNameAndCours(name,course),HttpStatus.OK);
+      return new ResponseEntity<>(studentService.getNameAndCourse(name,course),HttpStatus.OK);
+    }
+
+    //duplicates
+    @PostMapping("/duplicates")
+    public ResponseEntity<Student> validatesDuplicates(@RequestBody Student student){
+        return new ResponseEntity<>(studentService.validatesDuplicates(student),HttpStatus.CREATED);
     }
 }
