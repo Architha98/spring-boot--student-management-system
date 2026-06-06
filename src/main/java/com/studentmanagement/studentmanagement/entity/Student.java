@@ -6,6 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.util.List;
+
 
 @Entity
 @Setter
@@ -29,6 +31,9 @@ public class Student {
 
     @OneToOne(mappedBy = "student", cascade = CascadeType.ALL)
     private Address address;
+
+    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
+    private List<University> university;
 
     public Integer getId() {
         return id;

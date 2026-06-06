@@ -3,6 +3,7 @@ package com.studentmanagement.studentmanagement.service;
 import com.studentmanagement.studentmanagement.dto.StudentDto;
 import com.studentmanagement.studentmanagement.entity.Address;
 import com.studentmanagement.studentmanagement.entity.Student;
+import com.studentmanagement.studentmanagement.entity.University;
 import com.studentmanagement.studentmanagement.exceptions.DuplicateStudentException;
 import com.studentmanagement.studentmanagement.exceptions.StudentNotFoundException;
 import com.studentmanagement.studentmanagement.repository.StudentRepo;
@@ -14,6 +15,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,6 +52,16 @@ public class StudentService {
             student.setAddress(address);
         }
 
+        //add university
+
+        List<University> universities = studentDto.getUniversity();
+        if (universities != null) {
+            for (University university : universities) {
+                university.setStudent(student);
+            }
+            student.setUniversity(universities);
+        }
+
      // Save to DB
         Student savedStudent  = studentRepo.save(student);
 
@@ -59,6 +71,7 @@ public class StudentService {
         responseDto.setCourse(savedStudent.getCourse());
         responseDto.setAge(savedStudent.getAge());
         responseDto.setAddress(savedStudent.getAddress());
+        responseDto.setUniversity(savedStudent.getUniversity());
         log.info("Student saved");
         log.info("Student saved successfully with id: {}",
                 savedStudent.getId());
