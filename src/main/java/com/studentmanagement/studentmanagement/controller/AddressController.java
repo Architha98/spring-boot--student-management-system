@@ -18,9 +18,5 @@ public class AddressController {
         return ResponseEntity.ok(addressService.addAddress(studId,address));
     }
 
-    @GetMapping
-    public String hello(){
-        return "hello spring boot";
-    }
 
 }
